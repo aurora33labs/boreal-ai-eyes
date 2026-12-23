@@ -59,5 +59,6 @@ output:()=>grid(L("What Boreal gives your AI","Lo que Boreal le entrega a tu IA"
  L("Everything is saved on your computer, in ~/boreal-data.","Todo se guarda en tu computadora, en ~/boreal-data."))
 };
 document.documentElement.lang=es?"es":"en";
-m.innerHTML=scenes[q.get("scene")||"cover"]();
+const pick=Object.entries(scenes).find(([name])=>name===q.get("scene"))||Object.entries(scenes)[0];
+m.innerHTML=pick[1]();
 </script></body></html>
