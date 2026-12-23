@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Source of the README images. Render every scene with ./render.sh; preview one with images.html?scene=cover&lang=es -->
+<html lang="en"><head><meta charset="utf-8"><title>README images</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("fonts/SpaceGrotesk-400-700.woff2") format("woff2");font-weight:400 700}
+@font-face{font-family:"Oxygen";src:url("fonts/Oxygen-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Oxygen";src:url("fonts/Oxygen-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Oxygen Mono";src:url("fonts/OxygenMono-400.woff2") format("woff2");font-weight:400}
+
+:root{--bg:#0b0a13;--fg:#f1f0f7;--dim:#a7a4b8;--acc:#d4f84a;--on:#0b0a13;--card:#15141f;--line:#322f45;--soft:#1f1060;--glow:#5b2ef555;--sans:"Oxygen",sans-serif;--head:"Space Grotesk",sans-serif;--mono:"Oxygen Mono",monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:100vh;background:var(--bg);color:var(--fg);font-family:var(--sans);position:relative;overflow:hidden;font-size:22px;line-height:1.4}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 78% -8%,var(--glow),transparent 70%),radial-gradient(700px 360px at 0% 110%,var(--glow),transparent 70%)}
+main{position:absolute;inset:0;padding:56px 88px;display:flex}
+.mono{font-family:var(--mono)}.dim{color:var(--dim)}.acc{color:var(--acc)}
+.k{font:20px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.k b{color:var(--acc);font-weight:400}
+.cover{align-items:center;gap:72px;width:100%}.cover>div:first-child{flex:1}
+.brand{display:flex;align-items:center;gap:30px;margin:30px 0 26px}.brand svg,.brand img{width:104px;height:104px;flex:none}
+h1{font:700 var(--h1,104px)/1 var(--head);letter-spacing:-.035em;white-space:nowrap}
+.tag{font:600 40px/1.25 var(--head);letter-spacing:-.01em}.tag span{display:block;color:var(--acc);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.chip{font:18px var(--mono);border:1px solid var(--line);border-radius:99px;padding:8px 18px;color:var(--dim)}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.panel{width:640px;padding:28px;box-shadow:0 30px 80px #0007}
+.bar{display:flex;justify-content:space-between;align-items:center;font:18px var(--mono);color:var(--dim);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:18px;padding:14px 16px;border-radius:12px}.row.on{background:var(--soft)}
+.row .v{font:20px var(--mono);color:var(--acc);width:74px;flex:none}.row small{display:block;font-size:18px;color:var(--dim)}
+.pill{margin-left:auto;font:17px var(--mono);padding:5px 14px;border-radius:99px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}.pill.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.stage{flex-direction:column;width:100%;display:flex}
+h2{font:700 46px/1.15 var(--head);letter-spacing:-.02em;margin-bottom:36px}
+.flow{display:flex;align-items:stretch;flex:1}.col{flex:1;display:flex;flex-direction:column}.col .k{margin-bottom:16px;font-size:18px}
+.card{padding:26px;flex:1}.card.hot{border-color:var(--acc);background:var(--soft)}
+.card h3{font:600 29px/1.2 var(--head);margin-bottom:12px}.card p{color:var(--dim);font-size:21px}
+.card li{list-style:none;padding:9px 0;border-top:1px solid var(--line);font-size:21px}.card ul{padding:0;margin-top:14px}
+.arr{width:84px;flex:none;display:grid;place-items:center;padding-top:40px}.arr svg{width:46px}
+.foot{margin-top:28px;font-size:22px;color:var(--dim);display:flex;gap:14px;align-items:center}.foot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.grid{display:grid;gap:20px;flex:1}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.big{font:600 40px var(--mono);color:var(--acc);margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:18px;flex:1}.stack .card{display:flex;flex-direction:column;justify-content:center}
+.msg{padding:16px 20px;border-radius:16px;margin-top:14px}.me{background:var(--acc);color:var(--on);margin-left:90px;border-bottom-right-radius:4px}.ai{border:1px solid var(--line);margin-right:30px;border-bottom-left-radius:4px}
+.line{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:20px}
+.meter{height:12px;border-radius:9px;background:var(--line);width:220px;margin-left:auto}.meter i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+</style></head><body><main id="m"></main><script>
+const q=new URLSearchParams(location.search),es=q.get("lang")==="es",L=(en,s)=>es?s:en;
+const arr='<div class="arr"><svg viewBox="0 0 46 24" fill="none" stroke="var(--acc)" stroke-width="3"><path d="M0 12h42M32 2l11 10-11 10"/></svg></div>';
+const chips=a=>'<div class="chips">'+a.map(c=>`<span class="chip">${c}</span>`).join("")+'</div>';
+const cover=(o)=>`<div class="cover" style="display:flex"><div><div class="k">${o.kicker}</div><div class="brand">${o.logo}<h1>${o.name}</h1></div><div class="tag">${o.tag}<span>${o.tag2}</span></div>${chips(o.chips)}</div><div class="panel">${o.panel}</div></div>`;
+const card=(h,p,li,hot)=>`<div class="card${hot?" hot":""}"><h3>${h}</h3>${p?`<p>${p}</p>`:""}${li?`<ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
+const col=(k,...c)=>`<div class="col"><div class="k">${k}</div>${c.length>1?`<div class="stack">${c.join("")}</div>`:c[0]}</div>`;
+const flow=(t,cols,foot)=>`<div class="stage"><h2>${t}</h2><div class="flow">${cols.join(arr)}</div><div class="foot">${foot}</div></div>`;
+const grid=(t,n,cards,foot)=>`<div class="stage"><h2>${t}</h2><div class="grid g${n}">${cards.join("")}</div>${foot?`<div class="foot">${foot}</div>`:""}</div>`;
+const scenes={
+output:()=>grid(L("What Boreal gives your AI","Lo que Boreal le entrega a tu IA"),3,[
+ ["index.md",L("Start here","Empieza aquí"),L("The guide to everything Boreal found in the video.","La guía de todo lo que Boreal encontró en el video."),1],
+ ["transcript.md",L("What is said","Lo que se dice"),L("The site's captions, or a local Whisper transcript.","Los subtítulos del sitio o una transcripción local con Whisper.")],
+ ["frames/",L("What is shown","Lo que se ve"),L("Key frames taken when the scene changes.","Fotogramas clave tomados cuando cambia la escena.")],
+ ["storyboard",L("The whole video","El video completo"),L("About 100 frames in sheets, to see it at a glance.","Unos 100 cuadros en hojas, para verlo de un vistazo.")],
+ ["activity.md",L("Where things move","Dónde hay movimiento"),L("Motion, voice, music and silence, second by second.","Movimiento, voz, música y silencio, segundo a segundo.")],
+ ["focus.md",L("The key moments","Los momentos clave"),L("The three busiest parts, frame by frame.","Las tres partes más intensas, cuadro por cuadro.")]].map(f=>`<div class="card${f[3]?" hot":""}"><div class="big" style="font-size:30px">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`),
+ L("Everything is saved on your computer, in ~/boreal-data.","Todo se guarda en tu computadora, en ~/boreal-data."))
+};
+document.documentElement.lang=es?"es":"en";
+const pick=Object.entries(scenes).find(([name])=>name===q.get("scene"))||Object.entries(scenes)[0];
+m.innerHTML=pick[1]();
+</script></body></html>
